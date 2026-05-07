@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Zeekko 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:       #e8749a;
+    --rose-deep:  #c0436e;
+    --rose-light: #f4aec4;
+    --rose-pale:  #fde8f0;
+    --blush:      #f9d0df;
+    --pink-glow:  #ff9bb8;
+    --magenta:    #d4538a;
+    --dark:       #1a0812;
+    --deep:       #230d18;
+    --cream:      #fff0f5;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--dark); color:var(--cream); font-family:'Cormorant Garamond',serif; cursor:none; overflow-x:hidden; }
+
+  .cursor { width:10px;height:10px;background:var(--rose-light);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen; }
+  .cursor-ring { width:34px;height:34px;border:1px solid rgba(232,116,154,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%); }
+
+  /* LANDING */
+  #landing { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 0%, rgba(212,83,138,0.22) 0%,transparent 55%),
+               radial-gradient(ellipse at 20% 80%,rgba(192,67,110,0.15) 0%,transparent 50%),
+               radial-gradient(ellipse at 80% 70%,rgba(232,116,154,0.12) 0%,transparent 50%),var(--dark); }
+  #landing::before { content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:0.5;pointer-events:none;z-index:1; }
+
+  .frame { position:absolute;inset:18px;border:1px solid rgba(232,116,154,0.12);pointer-events:none;z-index:2; }
+  .frame::before,.frame::after { content:'';position:absolute;width:36px;height:36px;border-color:var(--rose);border-style:solid; }
+  .frame::before { top:-1px;left:-1px;border-width:2px 0 0 2px; }
+  .frame::after  { bottom:-1px;right:-1px;border-width:0 2px 2px 0; }
+
+  .petal { position:absolute;opacity:0;animation:floatPetal linear infinite;pointer-events:none;z-index:2;will-change:transform; }
+  @keyframes floatPetal {
+    0%   { transform:translateY(110vh) rotate(0deg) translateX(0);opacity:0; }
+    8%   { opacity:0.7; }
+    50%  { transform:translateY(50vh) rotate(360deg) translateX(20px); }
+    92%  { opacity:0.5; }
+    100% { transform:translateY(-10vh) rotate(720deg) translateX(-10px);opacity:0; }
+  }
+
+  .bouquet-wrap { position:relative;z-index:5;animation:bouquetReveal 2s cubic-bezier(0.22,1,0.36,1) forwards;opacity:0;
+    filter:drop-shadow(0 30px 80px rgba(232,116,154,0.4)) drop-shadow(0 10px 30px rgba(192,67,110,0.3)); }
+  @keyframes bouquetReveal { 0%{opacity:0;transform:translateY(60px) scale(0.8)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+  .bouquet-svg { width:420px;height:460px; }
+
+  .landing-text { text-align:center;z-index:5;margin-top:16px;animation:fadeUp 2s 0.8s cubic-bezier(0.22,1,0.36,1) forwards;opacity:0; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  .hb-label { font-family:'Cinzel',serif;font-size:clamp(0.6rem,1.4vw,0.72rem);letter-spacing:0.55em;color:var(--rose-light);opacity:0.8;margin-bottom:10px; }
+  .hb-name  { font-family:'Great Vibes',cursive;font-size:clamp(4.5rem,13vw,8.5rem);line-height:1;
+    background:linear-gradient(135deg,#f4aec4 0%,#e8749a 30%,#fde8f0 55%,#c0436e 75%,#f9d0df 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px; }
+  .hb-happy { font-family:'Cinzel',serif;font-size:clamp(0.7rem,2vw,0.95rem);letter-spacing:0.5em;color:var(--rose-light);opacity:0.6; }
+
+  .open-btn-wrap { margin-top:40px;z-index:5;animation:fadeUp 2s 1.2s cubic-bezier(0.22,1,0.36,1) forwards;opacity:0; }
+  .open-btn { position:relative;display:inline-flex;align-items:center;gap:14px;padding:15px 50px;background:transparent;border:1px solid var(--rose);color:var(--rose-light);font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.4em;text-transform:uppercase;cursor:none;overflow:hidden;transition:color 0.5s; }
+  .open-btn::before { content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--rose-deep),var(--rose),var(--magenta));transform:scaleX(0);transform-origin:left;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);z-index:0; }
+  .open-btn:hover::before { transform:scaleX(1); }
+  .open-btn:hover { color:var(--dark); }
+  .open-btn span,.open-btn .btn-icon { position:relative;z-index:1; }
+  .open-btn .btn-icon { font-size:1rem;transition:transform 0.3s; }
+  .open-btn:hover .btn-icon { transform:scale(1.3) rotate(15deg); }
+
+  .pink-line { width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:22px auto 0;z-index:5;animation:fadeUp 2s 1.5s forwards;opacity:0; }
+
+  /* CARD */
+  #card { min-height:100vh;display:none;flex-direction:column;align-items:center;position:relative;overflow:hidden; }
+  #card.visible { display:flex; }
+  .card-bg { position:fixed;inset:0;background:radial-gradient(ellipse at 15% 10%,rgba(212,83,138,0.2) 0%,transparent 45%),radial-gradient(ellipse at 85% 25%,rgba(192,67,110,0.18) 0%,transparent 45%),radial-gradient(ellipse at 50% 90%,rgba(232,116,154,0.15) 0%,transparent 45%),var(--deep);z-index:0;pointer-events:none; }
+  .card-content { position:relative;z-index:2;max-width:760px;width:100%;padding:80px 40px 120px;animation:envelopeOpen 1.2s cubic-bezier(0.22,1,0.36,1) forwards;opacity:0;transform:translateY(30px); }
+  @keyframes envelopeOpen { from{opacity:0;transform:translateY(30px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+  .card-header { text-align:center;margin-bottom:60px; }
+  .card-eyebrow { font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.6em;color:var(--rose-light);opacity:0.65;margin-bottom:20px; }
+  .card-name { font-family:'Great Vibes',cursive;font-size:clamp(3.5rem,9vw,6rem);background:linear-gradient(135deg,#f9d0df,#e8749a,#fde8f0,#c0436e,#f4aec4,#e8749a);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pinkShift 5s ease infinite;line-height:1.1;margin-bottom:10px; }
+  @keyframes pinkShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .card-ornament { display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;opacity:0.5; }
+  .card-ornament::before { content:'';height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--rose)); }
+  .card-ornament::after  { content:'';height:1px;width:80px;background:linear-gradient(90deg,var(--rose),transparent); }
+  .ornament-diamond { width:6px;height:6px;background:var(--rose);transform:rotate(45deg); }
+
+  .message-card { position:relative;background:rgba(255,255,255,0.025);border:1px solid rgba(232,116,154,0.2);padding:52px 56px;margin-bottom:64px; }
+  .message-card::before { content:'\201C';position:absolute;top:-14px;left:36px;font-family:'Cormorant Garamond',serif;font-size:7rem;line-height:1;color:var(--rose);opacity:0.12; }
+  .message-card::after  { content:'';position:absolute;inset:6px;border:1px solid rgba(232,116,154,0.07);pointer-events:none; }
+  .message-text { font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.2vw,1.25rem);font-weight:300;line-height:2;color:rgba(255,240,245,0.85);font-style:italic; }
+  .message-text p { margin-bottom:20px; }
+  .message-text p:last-child { margin-bottom:0; }
+  .highlight { background:linear-gradient(90deg,var(--rose-light),var(--pink-glow),var(--rose-deep),var(--rose-light));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal;font-weight:400;animation:shimmer 3s linear infinite; }
+  @keyframes shimmer { from{background-position:0% center} to{background-position:200% center} }
+  .message-sign { text-align:right;margin-top:32px;padding-top:22px;border-top:1px solid rgba(232,116,154,0.15);font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--rose-light);opacity:0.7;letter-spacing:0.1em; }
+
+  .section-title { font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.5em;color:var(--rose-light);opacity:0.6;text-align:center;margin-bottom:36px;text-transform:uppercase; }
+  .photos-section { margin-bottom:80px; }
+  .photo-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+  .photo-item { position:relative;aspect-ratio:1;overflow:hidden;background:rgba(232,116,154,0.04);border:1px solid rgba(232,116,154,0.12);cursor:none; }
+  .photo-item::after { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,116,154,0.1),transparent);opacity:0;transition:opacity 0.4s; }
+  .photo-item:hover::after { opacity:1; }
+  .photo-item img { width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.22,1,0.36,1);filter:saturate(90%); }
+  .photo-item:hover img { transform:scale(1.06);filter:saturate(105%); }
+  .photo-placeholder { width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0.25;font-family:'Cinzel',serif;font-size:0.5rem;letter-spacing:0.2em;color:var(--rose); }
+  .photo-placeholder .ph-icon { font-size:1.4rem; }
+  .photo-item figcaption { position:absolute;bottom:0;left:0;right:0;padding:20px 12px 10px;background:linear-gradient(to top,rgba(26,8,18,0.75),transparent);font-family:'Cormorant Garamond',serif;font-size:0.75rem;color:var(--rose-pale);text-align:center;font-style:italic;opacity:0;transition:opacity 0.4s; }
+  .photo-item:hover figcaption { opacity:1; }
+
+  .card-footer { text-align:center;padding:40px 0;border-top:1px solid rgba(232,116,154,0.1); }
+  .card-footer p { font-family:'Cormorant Garamond',serif;font-size:0.85rem;font-style:italic;color:rgba(232,116,154,0.35);letter-spacing:0.15em; }
+
+  .sparkle { position:fixed;pointer-events:none;z-index:1;border-radius:50%;animation:sparkleFade 1.4s ease-out forwards; }
+  @keyframes sparkleFade { 0%{opacity:1;transform:scale(1) translateY(0)} 100%{opacity:0;transform:scale(0) translateY(-35px)} }
+  .transition-overlay { position:fixed;inset:0;background:var(--dark);z-index:100;opacity:0;pointer-events:none;transition:opacity 0.6s ease; }
+  .transition-overlay.active { opacity:1;pointer-events:all; }
+
+  @media(max-width:600px){
+    .bouquet-svg{width:300px;height:330px}
+    .message-card{padding:32px 24px}
+    .photo-grid{grid-template-columns:repeat(2,1fr)}
+    .card-content{padding:52px 20px 80px}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="transition-overlay" id="overlay"></div>
+
+<!-- LANDING -->
+<section id="landing">
+  <div class="frame"></div>
+
+  <div class="bouquet-wrap">
+    <svg class="bouquet-svg" viewBox="0 0 420 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- STEMS -->
+      <g stroke="#5a7a4a" stroke-linecap="round" fill="none">
+        <path d="M210 430 Q205 390 198 360 Q192 335 186 310" stroke-width="2.2"/>
+        <path d="M210 430 Q212 392 216 365 Q220 338 224 315" stroke-width="2.2"/>
+        <path d="M210 430 Q207 395 200 370 Q194 348 182 325" stroke-width="2"/>
+        <path d="M210 430 Q214 393 222 368 Q230 346 238 328" stroke-width="2"/>
+        <path d="M210 430 Q205 400 192 378 Q180 358 165 338" stroke-width="1.8"/>
+        <path d="M210 430 Q216 398 228 376 Q240 356 253 340" stroke-width="1.8"/>
+        <path d="M210 430 Q203 408 185 390 Q168 373 150 355" stroke-width="1.6"/>
+        <path d="M210 430 Q218 406 236 388 Q252 372 268 356" stroke-width="1.6"/>
+        <path d="M210 430 Q200 410 175 395 Q155 382 135 368" stroke-width="1.5"/>
+        <path d="M210 430 Q220 410 244 395 Q262 382 282 368" stroke-width="1.5"/>
+      </g>
+
+      <!-- LEAVES -->
+      <g fill="#4a7040" opacity="0.85">
+        <path d="M192 355 Q174 342 168 325 Q180 336 192 355Z"/>
+        <path d="M182 378 Q162 370 154 352 Q168 362 182 378Z"/>
+        <path d="M168 398 Q148 392 140 374 Q155 385 168 398Z"/>
+        <path d="M152 368 Q132 362 122 345 Q138 356 152 368Z"/>
+        <path d="M228 352 Q246 338 252 320 Q240 332 228 352Z"/>
+        <path d="M238 375 Q258 366 266 348 Q252 360 238 375Z"/>
+        <path d="M252 395 Q272 387 280 370 Q265 381 252 395Z"/>
+        <path d="M268 364 Q288 356 296 340 Q280 352 268 364Z"/>
+      </g>
+      <g fill="#6a9860" opacity="0.6">
+        <path d="M188 340 Q170 328 165 312 Q178 325 188 340Z"/>
+        <path d="M232 338 Q250 325 255 309 Q242 323 232 338Z"/>
+        <path d="M173 352 Q155 344 148 328 Q163 340 173 352Z"/>
+        <path d="M247 350 Q265 340 272 324 Q257 337 247 350Z"/>
+      </g>
+
+      <!-- ROSE 1 — CENTER LARGE — hot pink -->
+      <g transform="translate(210,175)">
+        <circle cx="0" cy="0" r="44" fill="#c43068"/>
+        <ellipse cx="-17" cy="-9"  rx="28" ry="19" fill="#d4407a" transform="rotate(-30)"/>
+        <ellipse cx="17"  cy="-9"  rx="28" ry="19" fill="#d4407a" transform="rotate(30)"/>
+        <ellipse cx="0"   cy="-19" rx="26" ry="17" fill="#de5088"/>
+        <ellipse cx="-19" cy="9"   rx="23" ry="16" fill="#d04878" transform="rotate(-20)"/>
+        <ellipse cx="19"  cy="9"   rx="23" ry="16" fill="#d04878" transform="rotate(20)"/>
+        <ellipse cx="-11" cy="-6"  rx="19" ry="14" fill="#e86090" transform="rotate(-15)"/>
+        <ellipse cx="11"  cy="-6"  rx="19" ry="14" fill="#e86090" transform="rotate(15)"/>
+        <ellipse cx="0"   cy="-13" rx="18" ry="13" fill="#f07098"/>
+        <ellipse cx="-13" cy="5"   rx="17" ry="12" fill="#e868a0" transform="rotate(-10)"/>
+        <ellipse cx="13"  cy="5"   rx="17" ry="12" fill="#e868a0" transform="rotate(10)"/>
+        <ellipse cx="-5"  cy="-4"  rx="13" ry="10" fill="#f080b0" transform="rotate(-8)"/>
+        <ellipse cx="5"   cy="-4"  rx="13" ry="10" fill="#f080b0" transform="rotate(8)"/>
+        <ellipse cx="0"   cy="-7"  rx="11" ry="8.5"fill="#f898bc"/>
+        <ellipse cx="0"   cy="-2"  rx="7.5"ry="5.8"fill="#fdb0cc"/>
+        <ellipse cx="0"   cy="-1"  rx="4.5"ry="3.5"fill="#fecede"/>
+        <circle  cx="1"   cy="-1"  r="2.2" fill="#ffe0ee"/>
+        <circle  cx="-2"  cy="1"   r="1.3" fill="#f9d0e8" opacity="0.8"/>
+        <circle  cx="2"   cy="0"   r="1.3" fill="#f9d0e8" opacity="0.8"/>
+      </g>
+
+      <!-- ROSE 2 — LEFT — deep magenta -->
+      <g transform="translate(148,228)">
+        <circle cx="0" cy="0" r="34" fill="#9e2058"/>
+        <ellipse cx="-13" cy="-6"  rx="21" ry="15" fill="#b42a68" transform="rotate(-28)"/>
+        <ellipse cx="13"  cy="-6"  rx="21" ry="15" fill="#b42a68" transform="rotate(28)"/>
+        <ellipse cx="0"   cy="-15" rx="20" ry="14" fill="#c03070"/>
+        <ellipse cx="-15" cy="6"   rx="18" ry="13" fill="#b82870" transform="rotate(-20)"/>
+        <ellipse cx="15"  cy="6"   rx="18" ry="13" fill="#b82870" transform="rotate(20)"/>
+        <ellipse cx="-8"  cy="-4"  rx="15" ry="11" fill="#d04080" transform="rotate(-12)"/>
+        <ellipse cx="8"   cy="-4"  rx="15" ry="11" fill="#d04080" transform="rotate(12)"/>
+        <ellipse cx="0"   cy="-10" rx="14" ry="9.5"fill="#d85088"/>
+        <ellipse cx="0"   cy="-3"  rx="9.5"ry="7.5"fill="#e86898"/>
+        <ellipse cx="0"   cy="-1"  rx="6"  ry="4.2"fill="#f090b0"/>
+        <circle  cx="0"   cy="0"   r="2.8" fill="#fac0d8"/>
+      </g>
+
+      <!-- ROSE 3 — RIGHT — bright rose -->
+      <g transform="translate(272,225)">
+        <circle cx="0" cy="0" r="34" fill="#d44878"/>
+        <ellipse cx="-13" cy="-6"  rx="21" ry="15" fill="#e05888" transform="rotate(-25)"/>
+        <ellipse cx="13"  cy="-6"  rx="21" ry="15" fill="#e05888" transform="rotate(25)"/>
+        <ellipse cx="0"   cy="-15" rx="20" ry="14" fill="#e86090"/>
+        <ellipse cx="-15" cy="6"   rx="18" ry="13" fill="#dc5880" transform="rotate(-18)"/>
+        <ellipse cx="15"  cy="6"   rx="18" ry="13" fill="#dc5880" transform="rotate(18)"/>
+        <ellipse cx="-8"  cy="-4"  rx="15" ry="11" fill="#f07098" transform="rotate(-10)"/>
+        <ellipse cx="8"   cy="-4"  rx="15" ry="11" fill="#f07098" transform="rotate(10)"/>
+        <ellipse cx="0"   cy="-9"  rx="13" ry="9"  fill="#f888a8"/>
+        <ellipse cx="0"   cy="-3"  rx="8.5"ry="6.8"fill="#f8a0b8"/>
+        <ellipse cx="0"   cy="-1"  rx="5.5"ry="4"  fill="#fcc0d0"/>
+        <circle  cx="0"   cy="0"   r="2.8" fill="#fddce8"/>
+      </g>
+
+      <!-- ROSE 4 — FAR LEFT -->
+      <g transform="translate(108,278)">
+        <circle cx="0" cy="0" r="28" fill="#c85880"/>
+        <ellipse cx="-10" cy="-5"  rx="18" ry="13" fill="#da6890" transform="rotate(-25)"/>
+        <ellipse cx="10"  cy="-5"  rx="18" ry="13" fill="#da6890" transform="rotate(25)"/>
+        <ellipse cx="0"   cy="-13" rx="17" ry="12" fill="#e87898"/>
+        <ellipse cx="-12" cy="5"   rx="16" ry="11" fill="#e07090" transform="rotate(-15)"/>
+        <ellipse cx="12"  cy="5"   rx="16" ry="11" fill="#e07090" transform="rotate(15)"/>
+        <ellipse cx="-6"  cy="-3"  rx="12" ry="9"  fill="#f090a8"/>
+        <ellipse cx="6"   cy="-3"  rx="12" ry="9"  fill="#f090a8"/>
+        <ellipse cx="0"   cy="-2"  rx="7.5"ry="5.8"fill="#f8aabe"/>
+        <ellipse cx="0"   cy="-1"  rx="5"  ry="3.5"fill="#fcccd8"/>
+        <circle  cx="0"   cy="0"   r="2.2" fill="#fee0ea"/>
+      </g>
+
+      <!-- ROSE 5 — FAR RIGHT -->
+      <g transform="translate(312,275)">
+        <circle cx="0" cy="0" r="28" fill="#bc3060"/>
+        <ellipse cx="-10" cy="-5"  rx="18" ry="13" fill="#cc4070" transform="rotate(-22)"/>
+        <ellipse cx="10"  cy="-5"  rx="18" ry="13" fill="#cc4070" transform="rotate(22)"/>
+        <ellipse cx="0"   cy="-13" rx="17" ry="12" fill="#da5080"/>
+        <ellipse cx="-12" cy="5"   rx="16" ry="11" fill="#d44878" transform="rotate(-15)"/>
+        <ellipse cx="12"  cy="5"   rx="16" ry="11" fill="#d44878" transform="rotate(15)"/>
+        <ellipse cx="-6"  cy="-3"  rx="12" ry="9"  fill="#e86090"/>
+        <ellipse cx="6"   cy="-3"  rx="12" ry="9"  fill="#e86090"/>
+        <ellipse cx="0"   cy="-2"  rx="7.5"ry="5.8"fill="#f080a0"/>
+        <ellipse cx="0"   cy="-1"  rx="5"  ry="3.5"fill="#f8a0b8"/>
+        <circle  cx="0"   cy="0"   r="2.2" fill="#fcc0d0"/>
+      </g>
+
+      <!-- ROSE 6 — LOWER LEFT -->
+      <g transform="translate(148,318)">
+        <circle cx="0" cy="0" r="23" fill="#a82050"/>
+        <ellipse cx="-8"  cy="-4"  rx="15" ry="11" fill="#ba2e60" transform="rotate(-25)"/>
+        <ellipse cx="8"   cy="-4"  rx="15" ry="11" fill="#ba2e60" transform="rotate(25)"/>
+        <ellipse cx="0"   cy="-11" rx="14" ry="10" fill="#c83868"/>
+        <ellipse cx="-10" cy="4"   rx="13" ry="9"  fill="#c03060" transform="rotate(-15)"/>
+        <ellipse cx="10"  cy="4"   rx="13" ry="9"  fill="#c03060" transform="rotate(15)"/>
+        <ellipse cx="0"   cy="-2"  rx="9"  ry="7"  fill="#da5078"/>
+        <ellipse cx="0"   cy="-1"  rx="5.5"ry="4"  fill="#e87090"/>
+        <circle  cx="0"   cy="0"   r="2.2" fill="#f898b0"/>
+      </g>
+
+      <!-- ROSE 7 — LOWER RIGHT -->
+      <g transform="translate(270,315)">
+        <circle cx="0" cy="0" r="23" fill="#d04878"/>
+        <ellipse cx="-8"  cy="-4"  rx="15" ry="11" fill="#de5888" transform="rotate(-22)"/>
+        <ellipse cx="8"   cy="-4"  rx="15" ry="11" fill="#de5888" transform="rotate(22)"/>
+        <ellipse cx="0"   cy="-11" rx="14" ry="10" fill="#e86898"/>
+        <ellipse cx="-10" cy="4"   rx="13" ry="9"  fill="#e06090" transform="rotate(-15)"/>
+        <ellipse cx="10"  cy="4"   rx="13" ry="9"  fill="#e06090" transform="rotate(15)"/>
+        <ellipse cx="0"   cy="-2"  rx="9"  ry="7"  fill="#f080a8"/>
+        <ellipse cx="0"   cy="-1"  rx="5.5"ry="4"  fill="#f8a0c0"/>
+        <circle  cx="0"   cy="0"   r="2.2" fill="#fcc0d8"/>
+      </g>
+
+      <!-- ROSE 8 — UPPER LEFT BUD -->
+      <g transform="translate(170,152)">
+        <circle cx="0" cy="0" r="19" fill="#b83068"/>
+        <ellipse cx="-6"  cy="-4"  rx="13" ry="9"  fill="#c83e78" transform="rotate(-20)"/>
+        <ellipse cx="6"   cy="-4"  rx="13" ry="9"  fill="#c83e78" transform="rotate(20)"/>
+        <ellipse cx="0"   cy="-9"  rx="12" ry="8"  fill="#d84c80"/>
+        <ellipse cx="0"   cy="-2"  rx="8"  ry="6"  fill="#e86898"/>
+        <ellipse cx="0"   cy="-1"  rx="5"  ry="3.5"fill="#f088b0"/>
+        <circle  cx="0"   cy="0"   r="2"   fill="#fdb0cc"/>
+      </g>
+
+      <!-- ROSE 9 — UPPER RIGHT BUD -->
+      <g transform="translate(250,150)">
+        <circle cx="0" cy="0" r="19" fill="#e05888"/>
+        <ellipse cx="-6"  cy="-4"  rx="13" ry="9"  fill="#e86898" transform="rotate(-20)"/>
+        <ellipse cx="6"   cy="-4"  rx="13" ry="9"  fill="#e86898" transform="rotate(20)"/>
+        <ellipse cx="0"   cy="-9"  rx="12" ry="8"  fill="#f078a0"/>
+        <ellipse cx="0"   cy="-2"  rx="8"  ry="6"  fill="#f898b8"/>
+        <ellipse cx="0"   cy="-1"  rx="5"  ry="3.5"fill="#fcc0d4"/>
+        <circle  cx="0"   cy="0"   r="2"   fill="#fee0ee"/>
+      </g>
+
+      <!-- BABY'S BREATH -->
+      <g opacity="0.75">
+        <circle cx="132" cy="198" r="4"   fill="#fde8f0"/><circle cx="140" cy="188" r="3"   fill="#f9d0e0"/>
+        <circle cx="126" cy="208" r="3"   fill="#fde8f0"/><circle cx="145" cy="195" r="3.5" fill="#fce0ec"/>
+        <circle cx="288" cy="196" r="4"   fill="#fde8f0"/><circle cx="296" cy="186" r="3"   fill="#f9d0e0"/>
+        <circle cx="282" cy="206" r="3.5" fill="#fde8f0"/><circle cx="292" cy="203" r="3"   fill="#fce0ec"/>
+        <circle cx="178" cy="128" r="3.5" fill="#fce8f2"/><circle cx="188" cy="120" r="3"   fill="#fde0ec"/>
+        <circle cx="172" cy="138" r="3"   fill="#fce8f2"/><circle cx="242" cy="126" r="3.5" fill="#fce8f2"/>
+        <circle cx="250" cy="116" r="3"   fill="#fde0ec"/><circle cx="236" cy="136" r="3"   fill="#fce8f2"/>
+        <circle cx="120" cy="248" r="3.5" fill="#fde0ec"/><circle cx="112" cy="258" r="3"   fill="#fce8f2"/>
+        <circle cx="130" cy="255" r="3"   fill="#fde0ec"/><circle cx="300" cy="246" r="3.5" fill="#fde0ec"/>
+        <circle cx="308" cy="256" r="3"   fill="#fce8f2"/><circle cx="292" cy="254" r="3"   fill="#fde0ec"/>
+        <circle cx="95"  cy="300" r="3"   fill="#fde8f0"/><circle cx="325" cy="298" r="3"   fill="#fde8f0"/>
+      </g>
+
+      <!-- STAR ACCENTS -->
+      <g fill="#f4aec4" opacity="0.55">
+        <polygon points="210,122 211.8,127 217,127 212.8,130.2 214.4,135 210,132 205.6,135 207.2,130.2 203,127 208.2,127"/>
+        <polygon points="163,162 164.5,167 169,167 165.3,169.8 166.5,174 163,171 159.5,174 160.7,169.8 157,167 161.5,167"/>
+        <polygon points="258,160 259.5,165 264,165 260.3,167.8 261.5,172 258,169 254.5,172 255.7,167.8 252,165 256.5,165"/>
+      </g>
+
+      <!-- RIBBON BOW -->
+      <g transform="translate(210,420)">
+        <path d="M0 0 Q-20 14 -30 30 Q-22 22 0 18Z" fill="#c84870" opacity="0.8"/>
+        <path d="M0 0 Q20 14 30 30 Q22 22 0 18Z"    fill="#c84870" opacity="0.8"/>
+        <ellipse cx="-17" cy="-13" rx="17" ry="10" fill="#e05888" transform="rotate(-18)"/>
+        <ellipse cx="17"  cy="-13" rx="17" ry="10" fill="#e05888" transform="rotate(18)"/>
+        <ellipse cx="0" cy="0" rx="9" ry="6.5" fill="#d04878"/>
+        <circle  cx="0" cy="0" r="5.5" fill="#f4aec4" opacity="0.9"/>
+        <circle  cx="0" cy="0" r="3.2" fill="#fde8f0"/>
+        <circle  cx="0.5" cy="-0.5" r="1.5" fill="#fff5f8"/>
+      </g>
+
+      <!-- WRAP BASE -->
+      <path d="M170 432 Q188 422 210 420 Q232 422 250 432 Q238 442 210 446 Q182 442 170 432Z" fill="#1a0812" stroke="#e8749a" stroke-width="0.8" opacity="0.75"/>
+      <path d="M176 434 Q192 426 210 424 Q228 426 244 434" stroke="#f4aec4" stroke-width="0.5" opacity="0.4" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="landing-text">
+    <div class="hb-label">A Special Day For</div>
+    <div class="hb-name">Zeekko</div>
+    <div class="hb-happy">Happy Birthday</div>
+  </div>
+
+  <div class="open-btn-wrap">
+    <button class="open-btn" onclick="openCard()">
+      <span>Open Your Gift</span>
+      <span class="btn-icon">🌸</span>
+    </button>
+  </div>
+
+  <div class="pink-line"></div>
+</section>
+
+<!-- CARD -->
+<section id="card">
+  <div class="card-bg"></div>
+  <div class="card-content" id="cardContent">
+
+    <div class="card-header">
+      <div class="card-eyebrow">With All The Love</div>
+      <div class="card-name">Zeekko</div>
+      <div class="card-ornament"><div class="ornament-diamond"></div></div>
+    </div>
+
+    <div class="message-card">
+      <div class="message-text">
+        <p>To my <span class="highlight">dearest</span> Zeekko — on this beautiful day, I want you to know just how much you mean to me. You bring a kind of light into every room, every moment, every ordinary Tuesday that most people never even get to feel.</p>
+        <p>You are <span class="highlight">rare</span>. Not in the way people say it casually, but truly — the kind of rare that makes someone feel lucky just to be in your orbit. Your laugh, your heart, the way you show up for the people you love — it all adds up to something extraordinary.</p>
+        <p>Today I hope the world is as kind to you as you always are to it. May this year bring you <span class="highlight">everything you deserve</span> — and you deserve every single beautiful thing. Happy Birthday, Zeekko. 🥂</p>
+      </div>
+      <div class="message-sign">— With love, always ✦</div>
+    </div>
+
+    <div class="photos-section">
+      <div class="section-title">Our Favourite Moments</div>
+      <div class="photo-grid">
+
+        <!--
+        ══════════════════════════════════════════════════
+        HOW TO ADD YOUR PHOTOS:
+        Replace each placeholder block like this:
+
+        <figure class="photo-item">
+          <img src="photo1.jpg" alt="description">
+          <figcaption>Your caption here ✦</figcaption>
+        </figure>
+
+        Put all photo files in the same folder as this HTML.
+        ══════════════════════════════════════════════════
+        -->
+
+        <figure class="photo-item">
+          <!-- PHOTO 1 — replace this block -->
+          <img src="img/1.png" alt="">
+          <figcaption>Memory one ✦</figcaption>
+        </figure>
+
+        <figure class="photo-item">
+          <!-- PHOTO 2 -->
+          <img src="img/2.jpg" alt="">
+          <figcaption>Memory two ✦</figcaption>
+        </figure>
+
+        <figure class="photo-item">
+          <!-- PHOTO 3 -->
+          <img src="img/3.jpg" alt="">
+          <figcaption>Memory three ✦</figcaption>
+        </figure>
+
+        <figure class="photo-item">
+          <!-- PHOTO 4 -->
+          <img src="img/4.jpg" alt="">
+          <figcaption>Memory four ✦</figcaption>
+        </figure>
+
+        <figure class="photo-item">
+          <!-- PHOTO 5 -->
+          <img src="img/5.png" alt="">
+          <figcaption>Memory five ✦</figcaption>
+        </figure>
+
+        <figure class="photo-item">
+          <!-- PHOTO 6 -->
+          <img src="img/6.png" alt="">
+          <figcaption>Memory six ✦</figcaption>
+        </figure>
+
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <p>Made with love, Shawna aunty ✦</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Cursor
+  const cursor=document.getElementById('cursor'), ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function loop(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+  // Petals
+  const petals=['🌸','🌷','✿','❀','🌺','💮'];
+  function spawnPetal(){
+    const p=document.createElement('div'); p.className='petal';
+    p.textContent=petals[Math.floor(Math.random()*petals.length)];
+    p.style.left=Math.random()*100+'vw';
+    p.style.fontSize=(0.9+Math.random()*1.4)+'rem';
+    const dur=9+Math.random()*9;
+    p.style.animationDuration=dur+'s';
+    p.style.animationDelay=(Math.random()*2)+'s';
+    document.getElementById('landing').appendChild(p);
+    setTimeout(()=>p.remove(),(dur+4)*1000);
+  }
+  setInterval(spawnPetal,800); for(let i=0;i<8;i++) setTimeout(spawnPetal,i*180);
+
+  // Pink sparkles
+  let st=0;
+  document.addEventListener('mousemove',e=>{
+    if(Date.now()-st<70) return; st=Date.now();
+    if(document.getElementById('card').classList.contains('visible')) return;
+    const s=document.createElement('div'); s.className='sparkle';
+    const sz=2+Math.random()*5;
+    const cols=['#e8749a','#f4aec4','#fde8f0','#c0436e','#ff9bb8','#f9d0df'];
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX}px;top:${e.clientY}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${0.8+Math.random()*0.8}s;`;
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1600);
+  });
+
+  // Open card
+  function openCard(){
+    const ov=document.getElementById('overlay');
+    ov.classList.add('active');
+    setTimeout(()=>{
+      document.getElementById('landing').style.display='none';
+      document.getElementById('card').classList.add('visible');
+      ov.classList.remove('active');
+      const cc=document.getElementById('cardContent');
+      cc.style.cssText='opacity:0;transform:translateY(30px);animation:none';
+      setTimeout(()=>{ cc.style.animation='envelopeOpen 1.2s cubic-bezier(0.22,1,0.36,1) forwards'; },80);
+    },600);
+  }
+</script>
+</body>
+</html>
